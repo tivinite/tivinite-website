@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" data-design="01" data-text-size="normal" data-contrast="normal">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,10 +7,12 @@
   <title>TiviNite — Media &amp; IPTV Player</title>
   <meta name="description" content="TiviNite is a fast, private media &amp; IPTV player with 3-pane EPG, mini-player, App Remote QR, and background casting." />
   <link rel="icon" type="image/png" href="assets/logo.png" />
-  <link rel="stylesheet" href="styles.css?v=7" />
-  <script src="theme.js?v=6"></script>
+  <link rel="stylesheet" href="styles.css?v=8" />
+  <link rel="stylesheet" href="designs.css?v=8" />
+  <script src="theme.js?v=8"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <div class="bg-ambient" aria-hidden="true">
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
@@ -41,7 +43,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main-content">
     <section class="hero">
       <div class="container">
         <div class="badge">
@@ -255,31 +257,31 @@
         <div class="platform-grid">
           <div class="platform-card reveal">
             <span class="platform-name">Android TV &amp; Google TV</span>
-            <span class="status-pill live">Available</span>
+            <span class="status-pill live">&#9679; Available</span>
           </div>
           <div class="platform-card reveal">
             <span class="platform-name">Android Phone &amp; Tablet</span>
-            <span class="status-pill live">Available</span>
+            <span class="status-pill live">&#9679; Available</span>
           </div>
           <div class="platform-card reveal">
             <span class="platform-name">Android Auto</span>
-            <span class="status-pill live">Available</span>
+            <span class="status-pill live">&#9679; Available</span>
           </div>
           <div class="platform-card reveal">
             <span class="platform-name">Samsung Tizen OS</span>
-            <span class="status-pill soon">Coming Soon</span>
+            <span class="status-pill soon">&#9684; Coming Soon</span>
           </div>
           <div class="platform-card reveal">
             <span class="platform-name">macOS</span>
-            <span class="status-pill soon">Coming Soon</span>
+            <span class="status-pill soon">&#9684; Coming Soon</span>
           </div>
           <div class="platform-card reveal">
             <span class="platform-name">Linux</span>
-            <span class="status-pill soon">Coming Soon</span>
+            <span class="status-pill soon">&#9684; Coming Soon</span>
           </div>
           <div class="platform-card reveal">
             <span class="platform-name">Windows</span>
-            <span class="status-pill soon">Coming Soon</span>
+            <span class="status-pill soon">&#9684; Coming Soon</span>
           </div>
         </div>
       </div>
@@ -355,5 +357,25 @@
       </div>
     </div>
   </footer>
+  <!-- Interactive 20-Design & Accessibility Studio Bar -->
+  <div class="studio-bar" role="region" aria-label="Design and accessibility controls" data-design-studio>
+    <span class="studio-label" data-design-label>01/20 &middot; Borderless Cinema</span>
+    <button class="studio-btn" type="button" data-design-prev aria-label="Previous design">&larr;</button>
+    <button class="studio-btn" type="button" data-design-next aria-label="Next design">&rarr;</button>
+    <button class="studio-btn" type="button" data-design-open aria-haspopup="dialog" aria-controls="design-drawer">All 20</button>
+    <button class="studio-btn" type="button" data-text-toggle aria-label="Text size: normal. Click to change.">A</button>
+    <button class="studio-btn" type="button" data-contrast-toggle aria-pressed="false" aria-label="Toggle high contrast mode">Contrast</button>
+  </div>
+
+  <!-- 20-Design Picker Modal Drawer (Mouse + Touch + TV Remote D-pad) -->
+  <div class="studio-backdrop" id="design-drawer" role="dialog" aria-modal="true" aria-labelledby="design-drawer-title" aria-hidden="true" data-design-backdrop>
+    <div class="studio-modal">
+      <div class="studio-modal-head">
+        <h2 id="design-drawer-title">Choose Your Design (20 Live Styles)</h2>
+        <button class="studio-btn" type="button" data-design-close aria-label="Close design picker">&times; Close</button>
+      </div>
+      <div class="studio-grid" data-design-grid></div>
+    </div>
+  </div>
 </body>
 </html>
