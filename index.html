@@ -6,8 +6,8 @@
   <title>TiviNite — Modern IPTV &amp; Media Player for Android TV &amp; Smart TVs</title>
   <meta name="description" content="TiviNite is a fast, OLED-styled bring-your-own-playlist media player featuring a 3-pane EPG mini-player, fullscreen HUD, App Remote QR, and background playlist casting." />
   <link rel="icon" type="image/png" href="assets/logo.png" />
-  <link rel="stylesheet" href="styles.css" />
-  <script src="theme.js"></script>
+  <link rel="stylesheet" href="styles.css?v=3" />
+  <script src="theme.js?v=3"></script>
 </head>
 <body>
   <div class="bg-ambient" aria-hidden="true">
@@ -23,15 +23,15 @@
         <span class="brand-tag">TV Player</span>
       </a>
       <nav class="nav-links" aria-label="Main navigation">
-        <a href="#demo">Live Demo</a>
-        <a href="#experience">UX Tour</a>
+        <a href="#demo">App Demo</a>
+        <a href="#experience">Playback Journey</a>
         <a href="#features">Features</a>
         <a href="#platforms">Platforms</a>
         <a href="#faq">FAQ</a>
         <a href="support.html">Support</a>
       </nav>
       <div class="nav-actions">
-        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle theme">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark or light theme">
           <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
           <svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </button>
@@ -41,11 +41,11 @@
   </header>
 
   <main>
-    <section class="hero">
+    <section class="hero" id="demo">
       <div class="container">
         <div class="badge">
           <span class="pulse-dot"></span>
-          <span>Engineered for Living-Room OLED &amp; 10-Foot Navigation</span>
+          <span>Engineered for Living-Room OLED &amp; Mobile Screens</span>
         </div>
         <h1><span class="gradient-text">Cinema-Grade Living-Room Media Player.</span></h1>
         <p class="lead">
@@ -53,8 +53,8 @@
           phone QR remote control, and seamless background playlist casting — all for your own playlists.
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#demo">Interactive Playback Demo</a>
-          <a class="btn btn-secondary" href="#experience">Explore the UX</a>
+          <a class="btn btn-primary" href="#experience">Explore Playback Journey</a>
+          <a class="btn btn-secondary" href="support.html">Setup &amp; Support</a>
         </div>
         <div class="disclaimer-bar">
           <strong>Bring-Your-Own-Content Player:</strong> TiviNite is strictly a media player application. It does
@@ -62,106 +62,31 @@
           All interface visuals below use fictional placeholder channels.
         </div>
 
-        <div class="showcase-shell reveal">
-          <div class="showcase-tabs" role="tablist" aria-label="TiviNite UX Preview">
-            <button class="showcase-tab active" role="tab" aria-selected="true" data-showcase-tab="0">3-Pane EPG &amp; Mini-Player</button>
-            <button class="showcase-tab" role="tab" aria-selected="false" data-showcase-tab="1">Fullscreen Player HUD</button>
-            <button class="showcase-tab" role="tab" aria-selected="false" data-showcase-tab="2">App Remote QR</button>
-            <button class="showcase-tab" role="tab" aria-selected="false" data-showcase-tab="3">Background Casting</button>
-          </div>
-          <div class="showcase-stage">
-            <div class="showcase-viewport">
-              <div class="showcase-slide active" data-showcase-slide="0">
-                <img src="assets/epg-miniplayer.jpg" alt="TiviNite 3-pane EPG guide with live mini-player preview using fictional placeholder channels" />
-                <div class="showcase-caption">
-                  <strong>3-Pane EPG &amp; Live Mini-Player</strong>
-                  <span>Browse groups, timelines, and preview streams without leaving the guide.</span>
-                </div>
-              </div>
-              <div class="showcase-slide" data-showcase-slide="1">
-                <img src="assets/fullscreen-player.jpg" alt="TiviNite fullscreen OLED player HUD with 4K 60 FPS HDR10 telemetry badges" loading="lazy" />
-                <div class="showcase-caption">
-                  <strong>Fullscreen Cinema HUD</strong>
-                  <span>Real-time 4K/FPS/HDR/5.1 badges, quick actions, audio &amp; subtitle controls.</span>
-                </div>
-              </div>
-              <div class="showcase-slide" data-showcase-slide="2">
-                <img src="assets/phone-remote-qr.jpg" alt="TiviNite App Remote QR connecting a smartphone directly to the TV Add Playlist wizard" loading="lazy" />
-                <div class="showcase-caption">
-                  <strong>App Remote QR</strong>
-                  <span>Scan from your phone to paste playlist URLs and control TV playback instantly.</span>
-                </div>
-              </div>
-              <div class="showcase-slide" data-showcase-slide="3">
-                <img src="assets/casting-background.jpg" alt="TiviNite background playlist casting from smartphone to living-room OLED TV" loading="lazy" />
-                <div class="showcase-caption">
-                  <strong>Background Playlist Casting</strong>
-                  <span>Cast playlists to your TV while keeping background playback and sync active.</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="demo">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">Interactive App Demo</span>
-          <h2>Walk Through the Playback Journey</h2>
-          <p>Switch between Mobile and TV view, tap any step, or swipe on your phone to see how TiviNite flows from playlist setup to fullscreen playback and casting.</p>
-        </div>
-
-        <div class="journey-wrap reveal" data-journey>
+        <!-- Single Hero Interactive Device Demo (TV 3-Pane EPG + Mobile Playback View) -->
+        <div class="journey-wrap reveal" data-hero-demo>
           <div>
             <div class="journey-toolbar">
-              <div class="device-switch" role="group" aria-label="Demo device view">
-                <button class="device-btn" type="button" data-device-mode="mobile">Mobile View</button>
-                <button class="device-btn active" type="button" data-device-mode="tv">TV View</button>
-              </div>
-              <div class="journey-controls">
-                <button class="ctrl-btn" type="button" data-journey-prev aria-label="Previous step">&larr;</button>
-                <button class="ctrl-btn" type="button" data-journey-toggle>Pause</button>
-                <button class="ctrl-btn" type="button" data-journey-next aria-label="Next step">&rarr;</button>
+              <div class="device-switch" role="group" aria-label="Switch between TV and Mobile app demo">
+                <button class="device-btn active" type="button" data-device-mode="tv">TV 3-Pane EPG</button>
+                <button class="device-btn" type="button" data-device-mode="mobile">Mobile App Demo</button>
               </div>
             </div>
 
             <div class="journey-steps">
-              <button class="journey-step active" type="button" data-journey-step="0">
+              <button class="journey-step active" type="button" data-device-mode="tv">
                 <div class="journey-step-head">
-                  <span class="journey-step-num">1</span>
-                  <h4>Add Playlist via App Remote QR</h4>
+                  <span class="journey-step-num">TV</span>
+                  <h4>3-Pane EPG &amp; Live Mini-Player</h4>
                 </div>
-                <p>Scan the QR code from your phone to paste M3U, Xtream Codes, or Stalker URLs effortlessly.</p>
-                <div class="journey-progress"></div>
+                <p>Live mini-player on the left, rich program details on the right, and a fast lazy-loaded timeline grid below.</p>
               </button>
 
-              <button class="journey-step" type="button" data-journey-step="1">
+              <button class="journey-step" type="button" data-device-mode="mobile">
                 <div class="journey-step-head">
-                  <span class="journey-step-num">2</span>
-                  <h4>Browse Live Channels &amp; Mini-Player</h4>
+                  <span class="journey-step-num">M</span>
+                  <h4>Mobile Playback Journey</h4>
                 </div>
-                <p>Scroll groups and EPG timelines with an instant live preview — on mobile or 3-pane TV guide.</p>
-                <div class="journey-progress"></div>
-              </button>
-
-              <button class="journey-step" type="button" data-journey-step="2">
-                <div class="journey-step-head">
-                  <span class="journey-step-num">3</span>
-                  <h4>Watch in Fullscreen Cinema HUD</h4>
-                </div>
-                <p>4K/FPS/HDR telemetry badges, Auto Frame Rate, Deinterlacing, Audio &amp; Subtitle controls.</p>
-                <div class="journey-progress"></div>
-              </button>
-
-              <button class="journey-step" type="button" data-journey-step="3">
-                <div class="journey-step-head">
-                  <span class="journey-step-num">4</span>
-                  <h4>Cast &amp; Background Play Anywhere</h4>
-                </div>
-                <p>Cast playlists to your TV while keeping background playback and encrypted Drive sync active.</p>
-                <div class="journey-progress"></div>
+                <p>Watch live channels on your phone with instant Cast, Audio, Subtitles, Touch Lock, and one-tap channel switching.</p>
               </button>
             </div>
           </div>
@@ -170,22 +95,14 @@
             <div class="demo-device mode-tv" data-demo-device>
               <div class="demo-notch" aria-hidden="true"></div>
               <div class="demo-screen" data-demo-screen>
-                <img class="active" src="assets/phone-remote-qr.jpg" alt="Step 1: Add playlist via App Remote QR" />
-                <img src="assets/epg-miniplayer.jpg" alt="Step 2: Browse live channels and EPG mini-player" loading="lazy" />
-                <img src="assets/fullscreen-player.jpg" alt="Step 3: Fullscreen 4K HDR player HUD" loading="lazy" />
-                <img src="assets/casting-background.jpg" alt="Step 4: Background playlist casting to TV" loading="lazy" />
+                <img class="active" data-img-mode="tv" src="assets/epg-miniplayer.jpg?v=3" alt="TiviNite 3-pane EPG TV guide with mini-player on left and program info on right" />
+                <img data-img-mode="mobile" src="assets/mobile-playback-demo.jpg?v=3" alt="TiviNite vertical mobile app playback demo screen" loading="lazy" />
                 <div class="demo-overlay-bar">
-                  <div class="demo-step-pill" data-demo-pill>Step 1 of 4 • Quick Setup</div>
-                  <strong data-demo-title>Add Playlist via App Remote QR</strong>
-                  <span data-demo-desc>Scan on your phone to paste M3U, Xtream, or Stalker links without TV typing.</span>
+                  <div class="demo-step-pill" data-demo-pill>Android TV &amp; Smart TV</div>
+                  <strong data-demo-title>3-Pane EPG &amp; Live Mini-Player</strong>
+                  <span data-demo-desc>Mini-player preview on left, EPG program info on right, and full-height timeline below.</span>
                 </div>
               </div>
-            </div>
-            <div class="demo-dots" aria-label="Demo step indicators">
-              <button class="demo-dot active" type="button" data-demo-dot="0" aria-label="Step 1"></button>
-              <button class="demo-dot" type="button" data-demo-dot="1" aria-label="Step 2"></button>
-              <button class="demo-dot" type="button" data-demo-dot="2" aria-label="Step 3"></button>
-              <button class="demo-dot" type="button" data-demo-dot="3" aria-label="Step 4"></button>
             </div>
           </div>
         </div>
@@ -195,37 +112,37 @@
     <section id="experience">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow">Signature TiviNite UX</span>
-          <h2>Every Screen Crafted for Speed &amp; Comfort</h2>
-          <p>Zero clutter, silky D-pad focus, and thoughtful living-room workflows that feel native on every TV.</p>
+          <span class="eyebrow">Complete Playback Journey</span>
+          <h2>From Adding a Playlist to Cinema Playback &amp; Casting</h2>
+          <p>Every screen is crafted for effortless remote control, razor-sharp picture quality, and seamless multi-device flow.</p>
         </div>
 
         <div class="spotlight-stack">
           <article class="spotlight reveal">
             <div class="spotlight-media">
-              <img src="assets/epg-miniplayer.jpg" alt="TiviNite 3-pane EPG and mini-player view" loading="lazy" />
+              <img src="assets/phone-remote-qr.jpg?v=3" alt="TiviNite App Remote QR on TV paired with smartphone remote" loading="lazy" />
             </div>
             <div class="spotlight-copy">
-              <span class="eyebrow">TV Guide &amp; Mini-Player</span>
-              <h3>3-Pane EPG with Live Preview</h3>
+              <span class="eyebrow">Step 1 &bull; Smart Remote Control</span>
+              <h3>Scan QR to Paste Playlists &amp; Control from Your Phone</h3>
               <p>
-                Jump effortlessly between playlists, groups, and schedules while watching the live mini-player in the corner.
-                Configurable preview delay, animated transitions, and auto-fullscreen timers put you in control.
+                Forget typing long M3U or Xtream URLs with an on-screen TV keyboard. Scan TiviNite's built-in
+                App Remote QR code right on the Add Playlist screen to paste links or navigate from any phone.
               </p>
               <ul class="feature-bullets">
-                <li>Fast lazy-loaded EPG grid built for huge playlists</li>
-                <li>Customizable transparency, card density &amp; full-height time indicator</li>
-                <li>Sidebar &amp; preview auto-fullscreen switching timeouts</li>
+                <li>Built-in local App Remote QR server — works right on your Wi-Fi</li>
+                <li>Independent Remote / Player and Remote / TV Guide button mapping</li>
+                <li>Dedicated Channel +/-, Page +/-, and long-press shortcuts</li>
               </ul>
             </div>
           </article>
 
           <article class="spotlight reverse reveal">
             <div class="spotlight-media">
-              <img src="assets/fullscreen-player.jpg" alt="TiviNite fullscreen player overlay with telemetry badges" loading="lazy" />
+              <img src="assets/fullscreen-player.jpg?v=3" alt="TiviNite fullscreen player overlay with telemetry badges" loading="lazy" />
             </div>
             <div class="spotlight-copy">
-              <span class="eyebrow">Fullscreen Playback</span>
+              <span class="eyebrow">Step 2 &bull; Fullscreen Playback</span>
               <h3>Uncluttered Fullscreen HUD &amp; Pro Video Engine</h3>
               <p>
                 Tap OK for a clean translucent info panel, long-press for instant quick actions, or press Down for
@@ -241,29 +158,10 @@
 
           <article class="spotlight reveal">
             <div class="spotlight-media">
-              <img src="assets/phone-remote-qr.jpg" alt="TiviNite App Remote QR on TV paired with smartphone remote" loading="lazy" />
+              <img src="assets/casting-background.jpg?v=3" alt="TiviNite background playlist casting to living-room TV" loading="lazy" />
             </div>
             <div class="spotlight-copy">
-              <span class="eyebrow">Smart Remote Control</span>
-              <h3>Scan QR to Type, Paste &amp; Control from Your Phone</h3>
-              <p>
-                Forget typing long M3U or Xtream URLs with an on-screen TV keyboard. Scan TiviNite's built-in
-                App Remote QR code right on the Add Playlist screen to paste links or navigate from any phone.
-              </p>
-              <ul class="feature-bullets">
-                <li>Built-in local App Remote QR server — works right on your Wi-Fi</li>
-                <li>Independent Remote / Player and Remote / TV Guide button mapping</li>
-                <li>Dedicated Channel +/-, Page +/-, and long-press shortcuts</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="spotlight reverse reveal">
-            <div class="spotlight-media">
-              <img src="assets/casting-background.jpg" alt="TiviNite background playlist casting to living-room TV" loading="lazy" />
-            </div>
-            <div class="spotlight-copy">
-              <span class="eyebrow">Cast &amp; Background Playback</span>
+              <span class="eyebrow">Step 3 &bull; Cast &amp; Background Playback</span>
               <h3>Background Playlist Casting &amp; Multi-Device Flow</h3>
               <p>
                 Send your own playlists and streams to your living-room screen with Cast Connect, keep radio and
