@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "privacy": {
+    "version": "2026-12-21.1",
+    "effectiveDate": "December 21, 2026",
+    "url": "https://tivinite.com/privacy.html",
+    "sections": [
+      {
+        "title": "Privacy Policy",
+        "body": "Effective Date: December 21, 2026 • App: TiviNite (com.tivinite.player)\nSource: https://tivinite.com/privacy.html\n\nTiviNite (\"we\", \"our\", or \"the App\") is a bring-your-own-playlist (BYO) media player. We respect your privacy and design TiviNite so that your media playlists, credentials, EPG data, recordings, and preferences remain under your control."
+      },
+      {
+        "title": "1. Local-First Architecture (Core Player)",
+        "body": "When you use TiviNite without optional Cloud Sync, no account is required. Playlist URLs, Xtream/Stalker credentials, EPG schedules, watch history, favorites, recordings, and app settings are stored locally on your device. Media streams are fetched directly from the servers you configure; TiviNite does not operate a central server that proxies, logs, or stores your media streams."
+      },
+      {
+        "title": "2. Optional Features & Data Handling",
+        "body": "• Optional Cloud Sync (Google Drive AppData): If you choose to enable Cloud Sync under Settings → Services → Cloud Sync, the App requests Google Sign-In with the minimal non-sensitive scope https://www.googleapis.com/auth/drive.appdata (plus basic profile/email to display your signed-in account). Your backup payload is end-to-end encrypted on your device before being uploaded to your own private Google Drive appData folder. TiviNite cannot read your encrypted backup. If you select automatic key backup on Android, a random 256-bit key is stored via Google Play Services Block Store; if you select a custom passphrase, your passphrase never leaves your devices.\n\n• Sync Revision Metadata (Optional Firebase): On builds where Cloud Sync push-revision is enabled, a minimal sync revision record (rev, updatedAt, and an opaque deviceId) is stored under your Firebase Auth UID so your other devices know when a newer encrypted Drive backup is available.\n\n• Voice Search & Commands (Optional Microphone): If you activate voice search, Android requests the RECORD_AUDIO permission and streams audio ephemerally to your device's configured SpeechRecognizer service (for example, Google TV Search) to obtain transcribed text. TiviNite does not record, store, or transmit voice audio to TiviNite servers.\n\n• Optional WireGuard VPN Client: TiviNite includes an opt-in WireGuard VPN client using configurations supplied exclusively by you. TiviNite does not operate VPN servers, does not inspect or log network traffic, and does not redirect traffic for ads or analytics.\n\n• Local Media Server & Storage: Accessing local video folders uses Android's Storage Access Framework (SAF) only for folders you explicitly grant."
+      },
+      {
+        "title": "3. Data Sharing & Advertising",
+        "body": "We do not sell your personal information, and we do not share your playlists, viewing history, or Google Drive backup data with third-party advertisers or data brokers. TiviNite's use of information received from Google APIs adheres to the Google API Services User Data Policy (https://developers.google.com/terms/api-services-user-data-policy), including the Limited Use requirements."
+      },
+      {
+        "title": "4. Data Security",
+        "body": "All communications with Google Drive, Firebase, and HTTPS playlist endpoints are encrypted in transit using TLS. Cloud Sync backups are additionally end-to-end encrypted on-device before upload."
+      },
+      {
+        "title": "5. Data Retention & Deletion",
+        "body": "Local data remains on your device until you clear app data or uninstall TiviNite. If you used Cloud Sync, you can permanently delete your encrypted Drive backup, Block Store key, sync revision record, and revoke Google access at any time in-app via Settings → Services → Cloud Sync → Delete cloud sync account & data, or by following our Account Deletion guide (https://tivinite.com/delete-account.html)."
+      },
+      {
+        "title": "6. Children's Privacy",
+        "body": "TiviNite is not directed to children under 13 and does not knowingly collect personal information from children."
+      },
+      {
+        "title": "7. Changes to This Policy",
+        "body": "We may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated effective date."
+      },
+      {
+        "title": "8. Contact Us",
+        "body": "If you have any questions about this Privacy Policy or your data, please contact us at support@tivinite.com."
+      }
+    ]
+  },
+  "terms": {
+    "version": "2026-12-21.1",
+    "consentVersion": "2026-12-21.1",
+    "effectiveDate": "December 21, 2026",
+    "url": "https://tivinite.com/terms.html",
+    "summary": "Important Notice: TiviNite is strictly a media player software application. TiviNite does not provide, host, sell, or include any TV channels, playlists, EPG sources, movies, shows, or streaming subscriptions.",
+    "sections": [
+      {
+        "title": "Terms of Use",
+        "body": "Effective Date: December 21, 2026 • TiviNite\nSource: https://tivinite.com/terms.html\n\nImportant Notice: TiviNite is strictly a media player software application. TiviNite does not provide, host, sell, or include any TV channels, playlists, EPG sources, movies, shows, or streaming subscriptions."
+      },
+      {
+        "title": "1. Acceptance of Terms",
+        "body": "By downloading, installing, or using TiviNite, you agree to be bound by these Terms of Use and our Privacy Policy (https://tivinite.com/privacy.html)."
+      },
+      {
+        "title": "2. User-Supplied Content & Copyright Compliance",
+        "body": "You are solely responsible for all playlists, URLs, portals, local media files, and credentials you add to TiviNite. You agree to use TiviNite only with content that you own or are legally authorized to access and stream under applicable laws. TiviNite does not endorse or facilitate copyright infringement."
+      },
+      {
+        "title": "3. License",
+        "body": "We grant you a limited, non-exclusive, non-transferable, revocable license to use TiviNite for personal, non-commercial media playback on supported devices."
+      },
+      {
+        "title": "4. Third-Party Services",
+        "body": "TiviNite may connect to third-party services that you configure (such as your playlist providers, XMLTV EPG feeds, optional TMDb metadata keys, or your personal Google Drive for encrypted Cloud Sync). We are not responsible for the availability, accuracy, or legality of third-party services."
+      },
+      {
+        "title": "5. Disclaimer of Warranties",
+        "body": "TiviNite is provided \"as is\" and \"as available\" without warranties of any kind, whether express or implied. We do not guarantee uninterrupted playback or compatibility with every third-party stream format or device."
+      },
+      {
+        "title": "6. Limitation of Liability",
+        "body": "To the maximum extent permitted by law, TiviNite and its developers shall not be liable for any indirect, incidental, special, or consequential damages arising from your use of the application."
+      },
+      {
+        "title": "7. Contact",
+        "body": "Questions regarding these Terms of Use may be sent to support@tivinite.com."
+      }
+    ]
+  }
+}
