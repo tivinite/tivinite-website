@@ -723,6 +723,68 @@ section {
   box-shadow: 0 6px 18px var(--accent-glow);
 }
 
+/* Platforms Grid */
+.platform-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+}
+
+.platform-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(12px);
+  transition: transform 0.24s ease, border-color 0.22s ease, background-color 0.28s ease;
+}
+
+.platform-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-bright);
+  background: var(--bg-card-hover);
+}
+
+.platform-name {
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: var(--text);
+}
+
+.status-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.status-pill.live {
+  background: rgba(16, 185, 129, 0.14);
+  color: #10b981;
+  border: 1px solid rgba(16, 185, 129, 0.32);
+}
+
+.status-pill.soon {
+  background: var(--warning-bg);
+  color: var(--accent-bright);
+  border: 1px solid var(--warning-border);
+  animation: soonPulse 2.8s ease-in-out infinite;
+}
+
+@keyframes soonPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.68; }
+}
+
 /* FAQ */
 .faq-list {
   max-width: 780px;
@@ -795,7 +857,8 @@ details.faq p {
   .gradient-text,
   .tilt-stage,
   .float-chip,
-  .marquee-track {
+  .marquee-track,
+  .status-pill.soon {
     animation: none;
   }
   .spotlight-media::after {
