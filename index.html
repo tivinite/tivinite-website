@@ -7,8 +7,8 @@
   <title>TiviNite — Media &amp; IPTV Player</title>
   <meta name="description" content="TiviNite is a fast, private media &amp; IPTV player with 3-pane EPG, mini-player, App Remote QR, and background casting." />
   <link rel="icon" type="image/png" href="assets/logo.png" />
-  <link rel="stylesheet" href="styles.css?v=5" />
-  <script src="theme.js?v=4"></script>
+  <link rel="stylesheet" href="styles.css?v=6" />
+  <script src="theme.js?v=6"></script>
 </head>
 <body>
   <div class="bg-ambient" aria-hidden="true">
@@ -56,19 +56,152 @@
         </div>
         <p class="hero-note">Media player only — no channels or playlists included.</p>
 
-        <div class="hero-stage-wrap reveal">
-          <div class="tilt-stage">
-            <div class="hero-frame">
-              <div class="hero-media">
-                <img src="assets/epg-miniplayer.jpg?v=5" alt="TiviNite 3-pane EPG on OLED TV with NVIDIA Shield TV remote in hand" />
-              </div>
+        <div class="hero-stage-wrap reveal" data-hero-carousel>
+          <div class="carousel-topbar">
+            <div class="carousel-tabs" role="tablist" aria-label="TiviNite app screens">
+              <button class="carousel-tab active" type="button" role="tab" aria-selected="true" data-carousel-tab="0">
+                <span class="tab-num">1</span>
+                <span class="tab-label">3-Pane EPG</span>
+                <span class="tab-progress" aria-hidden="true"></span>
+              </button>
+              <button class="carousel-tab" type="button" role="tab" aria-selected="false" data-carousel-tab="1">
+                <span class="tab-num">2</span>
+                <span class="tab-label">Expanded Guide</span>
+                <span class="tab-progress" aria-hidden="true"></span>
+              </button>
+              <button class="carousel-tab" type="button" role="tab" aria-selected="false" data-carousel-tab="2">
+                <span class="tab-num">3</span>
+                <span class="tab-label">Quick-Switch</span>
+                <span class="tab-progress" aria-hidden="true"></span>
+              </button>
+              <button class="carousel-tab" type="button" role="tab" aria-selected="false" data-carousel-tab="3">
+                <span class="tab-num">4</span>
+                <span class="tab-label">Weather &amp; Cast</span>
+                <span class="tab-progress" aria-hidden="true"></span>
+              </button>
+            </div>
+            <div class="carousel-controls">
+              <button class="carousel-ctrl" type="button" data-carousel-prev aria-label="Previous screen">&larr;</button>
+              <button class="carousel-ctrl carousel-play" type="button" data-carousel-toggle aria-pressed="false" aria-label="Pause auto-play">Pause</button>
+              <button class="carousel-ctrl" type="button" data-carousel-next aria-label="Next screen">&rarr;</button>
             </div>
           </div>
-          <div class="hero-chips" aria-hidden="true">
-            <span class="float-chip">Mini-Player Left</span>
-            <span class="float-chip">Live EPG</span>
-            <span class="float-chip">4K HDR</span>
-            <span class="float-chip">60 FPS</span>
+
+          <div class="carousel-stage-outer">
+            <div class="tilt-stage">
+              <div class="hero-frame">
+                <div class="carousel-viewport" data-carousel-viewport>
+                  <div class="carousel-slide active" data-carousel-slide="0">
+                    <img src="assets/slide-1-epg.jpg?v=6" alt="TiviNite 3-pane EPG with sidebar and live alpine fjord mini-player" />
+                  </div>
+                  <div class="carousel-slide" data-carousel-slide="1">
+                    <img src="assets/slide-2-guide.jpg?v=6" alt="TiviNite expanded TV guide with coral reef mini-player" loading="lazy" />
+                  </div>
+                  <div class="carousel-slide" data-carousel-slide="2">
+                    <img src="assets/slide-3-cards.jpg?v=6" alt="TiviNite fullscreen player with quick-switch history cards over aurora borealis" loading="lazy" />
+                  </div>
+                  <div class="carousel-slide" data-carousel-slide="3">
+                    <img src="assets/slide-4-hud.jpg?v=6" alt="TiviNite clean fullscreen HUD with weather, lock, and cast over golden coastal cliffs" loading="lazy" />
+                  </div>
+                  <div class="carousel-counter" data-carousel-counter aria-live="polite">1 / 4</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive Animated NVIDIA Shield TV Remote in Hand -->
+            <button class="remote-hand-widget" type="button" data-remote-trigger aria-label="Click TV remote to switch screen" title="Click remote to switch screen">
+              <svg viewBox="0 0 210 265" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                  <linearGradient id="shieldBody" x1="34" y1="36" x2="112" y2="218" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#2b3342"/>
+                    <stop offset="48%" stop-color="#171c26"/>
+                    <stop offset="100%" stop-color="#0b0e14"/>
+                  </linearGradient>
+                  <linearGradient id="shieldBevel" x1="22" y1="54" x2="72" y2="180" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#3c4659" stop-opacity="0.75"/>
+                    <stop offset="100%" stop-color="#0a0d12" stop-opacity="0.9"/>
+                  </linearGradient>
+                  <linearGradient id="skinTone" x1="92" y1="100" x2="195" y2="255" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#e5b898"/>
+                    <stop offset="55%" stop-color="#cfa07f"/>
+                    <stop offset="100%" stop-color="#a8795b"/>
+                  </linearGradient>
+                  <linearGradient id="skinShadow" x1="78" y1="138" x2="128" y2="210" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#b98666"/>
+                    <stop offset="100%" stop-color="#8b5e42"/>
+                  </linearGradient>
+                  <radialGradient id="dpadGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.95"/>
+                    <stop offset="60%" stop-color="#3b82f6" stop-opacity="0.5"/>
+                    <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+
+                <!-- Glowing IR / Wireless Signal Arcs Shooting Toward TV -->
+                <g class="signal-arcs" stroke-linecap="round">
+                  <path class="arc arc-1" d="M40 36 C48 24, 62 20, 74 26" stroke="#22d3ee" stroke-width="3"/>
+                  <path class="arc arc-2" d="M30 25 C44 8, 66 4, 84 14" stroke="#60a5fa" stroke-width="2.6"/>
+                  <path class="arc arc-3" d="M20 14 C38 -8, 70 -10, 94 4" stroke="#38bdf8" stroke-width="2.2"/>
+                </g>
+
+                <!-- Remote Body (Signature Triangular NVIDIA Shield TV Prism) -->
+                <g class="remote-body">
+                  <!-- Drop shadow -->
+                  <path d="M46 48 L96 42 L134 218 L72 228 Z" fill="rgba(0,0,0,0.45)" filter="blur(8px)"/>
+                  <!-- Left angled facet (triangular prism edge) -->
+                  <path d="M36 52 L54 44 L88 214 L68 220 Z" fill="url(#shieldBevel)" stroke="rgba(255,255,255,0.14)" stroke-width="0.9"/>
+                  <!-- Front matte-black face -->
+                  <path d="M54 44 L94 40 C99 40 103 44 104 49 L132 206 C133 212 129 217 123 218 L92 222 C87 223 82 219 81 214 L50 51 C49 47 51 45 54 44 Z" fill="url(#shieldBody)" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+                  <!-- Subtle center ridge sheen -->
+                  <path d="M74 44 L106 218" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>
+
+                  <!-- Power + Menu top buttons -->
+                  <circle cx="67" cy="60" r="4.5" fill="#10141c" stroke="rgba(255,255,255,0.3)" stroke-width="0.9"/>
+                  <circle cx="88" cy="58" r="4.5" fill="#10141c" stroke="rgba(255,255,255,0.3)" stroke-width="0.9"/>
+                  <path d="M67 57.5 V60.5" stroke="#93c5fd" stroke-width="1" stroke-linecap="round"/>
+
+                  <!-- Iconic Backlit Circular D-Pad + OK Center -->
+                  <circle cx="83" cy="96" r="19" fill="#0d1118" stroke="rgba(255,255,255,0.36)" stroke-width="1.3"/>
+                  <circle cx="83" cy="96" r="14.5" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+                  <circle class="remote-ok-btn" cx="83" cy="96" r="7.6" fill="#1d2432" stroke="rgba(255,255,255,0.45)" stroke-width="1.1"/>
+                  <!-- Subtle backlit directional ticks -->
+                  <circle cx="83" cy="82.5" r="1.2" fill="rgba(255,255,255,0.65)"/>
+                  <circle cx="83" cy="109.5" r="1.2" fill="rgba(255,255,255,0.65)"/>
+                  <circle cx="69.5" cy="96" r="1.2" fill="rgba(255,255,255,0.65)"/>
+                  <circle cx="96.5" cy="96" r="1.2" fill="rgba(255,255,255,0.65)"/>
+
+                  <!-- Click Ripple Rings Centered on OK Button -->
+                  <circle class="click-ripple ripple-1" cx="83" cy="96" r="8" fill="none" stroke="#22d3ee" stroke-width="2.6"/>
+                  <circle class="click-ripple ripple-2" cx="83" cy="96" r="8" fill="url(#dpadGlow)"/>
+
+                  <!-- Back / Home / Mic / Volume Row -->
+                  <circle cx="76" cy="126" r="4.6" fill="#10141c" stroke="rgba(255,255,255,0.3)" stroke-width="0.9"/>
+                  <circle cx="95" cy="124" r="4.6" fill="#10141c" stroke="rgba(255,255,255,0.3)" stroke-width="0.9"/>
+                  <circle cx="88" cy="143" r="5" fill="#10141c" stroke="rgba(255,255,255,0.28)" stroke-width="0.9"/>
+                  <circle cx="80" cy="161" r="4.4" fill="#10141c" stroke="rgba(255,255,255,0.25)" stroke-width="0.9"/>
+                  <circle cx="99" cy="159" r="4.4" fill="#10141c" stroke="rgba(255,255,255,0.25)" stroke-width="0.9"/>
+                  <!-- Rectangular backlit rocker -->
+                  <rect x="85" y="173" width="22" height="9" rx="4.5" transform="rotate(-6 85 173)" fill="#121721" stroke="rgba(255,255,255,0.24)" stroke-width="0.9"/>
+                </g>
+
+                <!-- Fingers gripping left edge -->
+                <g class="hand-fingers">
+                  <rect x="33" y="114" width="22" height="16" rx="8" transform="rotate(-12 33 114)" fill="url(#skinShadow)" stroke="rgba(0,0,0,0.16)" stroke-width="0.8"/>
+                  <rect x="39" y="138" width="23" height="16" rx="8" transform="rotate(-10 39 138)" fill="url(#skinShadow)" stroke="rgba(0,0,0,0.16)" stroke-width="0.8"/>
+                  <rect x="46" y="162" width="24" height="16" rx="8" transform="rotate(-8 46 162)" fill="url(#skinShadow)" stroke="rgba(0,0,0,0.16)" stroke-width="0.8"/>
+                </g>
+
+                <!-- Palm & Wrist Entering from Bottom-Right -->
+                <path d="M126 154 C146 150 174 166 196 206 L210 265 L128 265 C118 238 112 214 114 190 C115 174 119 158 126 154 Z" fill="url(#skinTone)"/>
+
+                <!-- Animated Thumb Pressing the Circular D-Pad / OK Button -->
+                <g class="remote-thumb">
+                  <path d="M148 168 C132 146 112 118 96 101 C88 93 78 96 77 105 C76 113 84 123 94 134 C106 147 118 166 126 184 Z" fill="url(#skinTone)" stroke="rgba(0,0,0,0.12)" stroke-width="0.9"/>
+                  <ellipse cx="86" cy="104" rx="5.5" ry="7.2" transform="rotate(-38 86 104)" fill="#f3d2bc" opacity="0.72"/>
+                </g>
+              </svg>
+              <span class="remote-hint">Tap to zap</span>
+            </button>
           </div>
         </div>
       </div>
@@ -113,7 +246,7 @@
         <div class="spotlight-stack">
           <article class="spotlight reveal">
             <div class="spotlight-media">
-              <img src="assets/phone-remote-qr.jpg?v=4" alt="TiviNite App Remote QR pairing with phone" loading="lazy" />
+              <img src="assets/phone-remote-qr.jpg?v=6" alt="TiviNite App Remote QR pairing with phone" loading="lazy" />
             </div>
             <div class="spotlight-copy">
               <span class="eyebrow">01 &bull; Remote</span>
@@ -128,25 +261,10 @@
 
           <article class="spotlight reverse reveal">
             <div class="spotlight-media">
-              <img src="assets/fullscreen-player.jpg?v=4" alt="TiviNite fullscreen cinema HUD with 4K HDR badges" loading="lazy" />
+              <img src="assets/casting-background.jpg?v=6" alt="TiviNite background playlist casting" loading="lazy" />
             </div>
             <div class="spotlight-copy">
-              <span class="eyebrow">02 &bull; Playback</span>
-              <h3>Cinema Fullscreen</h3>
-              <div class="pill-tags">
-                <span class="pill-tag">Auto Frame Rate</span>
-                <span class="pill-tag">Deinterlace</span>
-                <span class="pill-tag">4K HDR &bull; 5.1</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="spotlight reveal">
-            <div class="spotlight-media">
-              <img src="assets/casting-background.jpg?v=4" alt="TiviNite background playlist casting" loading="lazy" />
-            </div>
-            <div class="spotlight-copy">
-              <span class="eyebrow">03 &bull; Casting</span>
+              <span class="eyebrow">02 &bull; Casting</span>
               <h3>Cast &amp; Background</h3>
               <div class="pill-tags">
                 <span class="pill-tag">TV Casting</span>

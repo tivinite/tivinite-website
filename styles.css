@@ -467,34 +467,307 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: block; }
   display: block;
 }
 
-.hero-chips {
+/* Animated Hero TV Carousel + Remote-in-Hand Clicking Animation */
+.carousel-topbar {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-  margin-top: 22px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
 }
 
-.float-chip {
-  padding: 7px 14px;
+.carousel-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.carousel-tab {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px 11px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card-solid);
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, transform 0.18s ease, background-color 0.25s ease;
+}
+
+.carousel-tab:hover {
+  color: var(--text);
+  border-color: var(--accent-bright);
+  transform: translateY(-1px);
+}
+
+.carousel-tab.active {
+  color: var(--text);
+  border-color: var(--accent-bright);
+  background: var(--warning-bg);
+}
+
+.tab-num {
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.carousel-tab.active .tab-num {
+  background: var(--accent);
+  border-color: transparent;
+  color: #fff;
+}
+
+.tab-progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-cyan));
+}
+
+.carousel-tab.active .tab-progress {
+  animation: tabFill 4.5s linear forwards;
+}
+
+.hero-stage-wrap.paused .carousel-tab.active .tab-progress {
+  animation-play-state: paused;
+}
+
+@keyframes tabFill {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+.carousel-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.carousel-ctrl {
+  height: 36px;
+  min-width: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card-solid);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.18s ease, transform 0.18s ease, background-color 0.25s ease;
+}
+
+.carousel-ctrl:hover {
+  border-color: var(--accent-bright);
+  transform: translateY(-1px);
+}
+
+.carousel-stage-outer {
+  position: relative;
+  padding-bottom: 18px;
+}
+
+.carousel-viewport {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: #07090e;
+  touch-action: pan-y;
+}
+
+.carousel-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translateX(18px) scale(1.02);
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.carousel-slide.active {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+  pointer-events: auto;
+  z-index: 1;
+}
+
+.carousel-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.carousel-counter {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  z-index: 3;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(7, 9, 14, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #f8fafc;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+/* Interactive Animated NVIDIA Shield TV Remote in Hand */
+.remote-hand-widget {
+  position: absolute;
+  right: -22px;
+  bottom: -24px;
+  z-index: 12;
+  width: 196px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transform-origin: 72% 88%;
+  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.52));
+  transition: transform 0.22s ease;
+}
+
+.remote-hand-widget:hover {
+  transform: translateY(-4px) scale(1.03);
+}
+
+.remote-hand-widget svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.remote-hint {
+  position: absolute;
+  left: 18px;
+  top: 6px;
+  padding: 3px 9px;
   border-radius: 999px;
   background: var(--bg-card-solid);
   border: 1px solid var(--border-strong);
-  color: var(--text);
-  font-size: 0.8rem;
+  color: var(--accent-bright);
+  font-size: 0.68rem;
   font-weight: 700;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   box-shadow: var(--shadow-card);
-  animation: floatBadge 4.4s ease-in-out infinite;
+  opacity: 0.92;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
-.float-chip:nth-child(2) { animation-delay: 0.55s; }
-.float-chip:nth-child(3) { animation-delay: 1.1s; }
-.float-chip:nth-child(4) { animation-delay: 1.65s; }
+.remote-hand-widget:hover .remote-hint {
+  opacity: 1;
+  transform: translateY(-2px);
+}
 
-@keyframes floatBadge {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
+.remote-thumb {
+  transform-origin: 128px 172px;
+}
+
+.click-ripple,
+.signal-arcs .arc {
+  opacity: 0;
+  transform-origin: 83px 96px;
+}
+
+.signal-arcs .arc {
+  transform-origin: 54px 30px;
+}
+
+.remote-hand-widget.is-clicking {
+  animation: remotePress 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.remote-hand-widget.is-clicking .remote-thumb {
+  animation: thumbTap 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.remote-hand-widget.is-clicking .remote-ok-btn {
+  animation: okFlash 380ms ease-out;
+}
+
+.remote-hand-widget.is-clicking .ripple-1 {
+  animation: clickRipple 560ms ease-out forwards;
+}
+
+.remote-hand-widget.is-clicking .ripple-2 {
+  animation: clickRippleGlow 520ms ease-out forwards;
+}
+
+.remote-hand-widget.is-clicking .arc-1 {
+  animation: signalEmit 480ms ease-out 20ms forwards;
+}
+
+.remote-hand-widget.is-clicking .arc-2 {
+  animation: signalEmit 500ms ease-out 75ms forwards;
+}
+
+.remote-hand-widget.is-clicking .arc-3 {
+  animation: signalEmit 520ms ease-out 130ms forwards;
+}
+
+@keyframes remotePress {
+  0% { transform: translate(0, 0) scale(1); }
+  32% { transform: translate(-2px, 4px) scale(0.97) rotate(-1.5deg); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+
+@keyframes thumbTap {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  35% { transform: translate(-5px, -3px) rotate(-4deg) scale(0.97); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+@keyframes okFlash {
+  0% { fill: #1d2432; stroke: rgba(255, 255, 255, 0.45); }
+  35% { fill: #22d3ee; stroke: #ffffff; }
+  100% { fill: #1d2432; stroke: rgba(255, 255, 255, 0.45); }
+}
+
+@keyframes clickRipple {
+  0% { opacity: 0.95; transform: scale(0.75); }
+  100% { opacity: 0; transform: scale(3.2); }
+}
+
+@keyframes clickRippleGlow {
+  0% { opacity: 0.9; transform: scale(0.8); }
+  100% { opacity: 0; transform: scale(2.8); }
+}
+
+@keyframes signalEmit {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.78); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-10px, -16px) scale(1.16); }
 }
 
 /* Marquee Capabilities Strip */
@@ -856,9 +1129,14 @@ details.faq p {
   .pulse-dot,
   .gradient-text,
   .tilt-stage,
-  .float-chip,
   .marquee-track,
-  .status-pill.soon {
+  .status-pill.soon,
+  .carousel-tab.active .tab-progress,
+  .remote-hand-widget.is-clicking,
+  .remote-hand-widget.is-clicking .remote-thumb,
+  .remote-hand-widget.is-clicking .remote-ok-btn,
+  .remote-hand-widget.is-clicking .click-ripple,
+  .remote-hand-widget.is-clicking .signal-arcs .arc {
     animation: none;
   }
   .spotlight-media::after {
@@ -1000,5 +1278,24 @@ footer {
   }
   .hero-frame {
     padding: 6px;
+  }
+  .carousel-topbar {
+    justify-content: center;
+  }
+  .carousel-tab {
+    padding: 7px 10px 9px;
+    font-size: 0.76rem;
+    gap: 5px;
+  }
+  .tab-label {
+    display: none;
+  }
+  .remote-hand-widget {
+    width: 112px;
+    right: -4px;
+    bottom: -18px;
+  }
+  .remote-hint {
+    display: none;
   }
 }
