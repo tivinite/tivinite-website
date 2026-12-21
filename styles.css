@@ -639,38 +639,50 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: block; }
   letter-spacing: 0.06em;
 }
 
-/* Interactive Animated NVIDIA Shield TV Remote in Hand */
+/* Interactive Real Human Hand Holding NVIDIA Shield TV Remote */
 .remote-hand-widget {
   position: absolute;
-  right: -22px;
-  bottom: -24px;
+  right: -26px;
+  bottom: -32px;
   z-index: 12;
-  width: 196px;
+  width: 245px;
+  aspect-ratio: 1 / 1;
   padding: 0;
   border: none;
   background: transparent;
   cursor: pointer;
-  transform-origin: 72% 88%;
-  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.52));
-  transition: transform 0.22s ease;
+  transform-origin: 78% 88%;
+  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.56));
+  transition: transform 0.22s ease, filter 0.22s ease;
 }
 
 .remote-hand-widget:hover {
-  transform: translateY(-4px) scale(1.03);
+  transform: translateY(-4px) scale(1.025);
 }
 
-.remote-hand-widget svg {
-  display: block;
+.remote-photo {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+
+.remote-fx {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   overflow: visible;
+  pointer-events: none;
 }
 
 .remote-hint {
   position: absolute;
-  left: 18px;
-  top: 6px;
-  padding: 3px 9px;
+  left: -4px;
+  top: 10%;
+  padding: 4px 10px;
   border-radius: 999px;
   background: var(--bg-card-solid);
   border: 1px solid var(--border-strong);
@@ -680,7 +692,7 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: block; }
   letter-spacing: 0.04em;
   text-transform: uppercase;
   box-shadow: var(--shadow-card);
-  opacity: 0.92;
+  opacity: 0.94;
   pointer-events: none;
   transition: opacity 0.2s ease, transform 0.2s ease;
 }
@@ -690,30 +702,18 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: block; }
   transform: translateY(-2px);
 }
 
-.remote-thumb {
-  transform-origin: 128px 172px;
-}
-
 .click-ripple,
 .signal-arcs .arc {
   opacity: 0;
-  transform-origin: 83px 96px;
+  transform-origin: 39px 32.5px;
 }
 
 .signal-arcs .arc {
-  transform-origin: 54px 30px;
+  transform-origin: 29px 15px;
 }
 
 .remote-hand-widget.is-clicking {
   animation: remotePress 420ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.remote-hand-widget.is-clicking .remote-thumb {
-  animation: thumbTap 380ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.remote-hand-widget.is-clicking .remote-ok-btn {
-  animation: okFlash 380ms ease-out;
 }
 
 .remote-hand-widget.is-clicking .ripple-1 {
@@ -737,21 +737,18 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: block; }
 }
 
 @keyframes remotePress {
-  0% { transform: translate(0, 0) scale(1); }
-  32% { transform: translate(-2px, 4px) scale(0.97) rotate(-1.5deg); }
-  100% { transform: translate(0, 0) scale(1); }
-}
-
-@keyframes thumbTap {
-  0% { transform: translate(0, 0) rotate(0deg); }
-  35% { transform: translate(-5px, -3px) rotate(-4deg) scale(0.97); }
-  100% { transform: translate(0, 0) rotate(0deg); }
-}
-
-@keyframes okFlash {
-  0% { fill: #1d2432; stroke: rgba(255, 255, 255, 0.45); }
-  35% { fill: #22d3ee; stroke: #ffffff; }
-  100% { fill: #1d2432; stroke: rgba(255, 255, 255, 0.45); }
+  0% {
+    transform: translate(0, 0) scale(1);
+    filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.56));
+  }
+  32% {
+    transform: translate(-3px, 5px) scale(0.965) rotate(-1.6deg);
+    filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.45));
+  }
+  100% {
+    transform: translate(0, 0) scale(1);
+    filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.56));
+  }
 }
 
 @keyframes clickRipple {
@@ -1133,8 +1130,6 @@ details.faq p {
   .status-pill.soon,
   .carousel-tab.active .tab-progress,
   .remote-hand-widget.is-clicking,
-  .remote-hand-widget.is-clicking .remote-thumb,
-  .remote-hand-widget.is-clicking .remote-ok-btn,
   .remote-hand-widget.is-clicking .click-ripple,
   .remote-hand-widget.is-clicking .signal-arcs .arc {
     animation: none;
@@ -1291,9 +1286,9 @@ footer {
     display: none;
   }
   .remote-hand-widget {
-    width: 112px;
-    right: -4px;
-    bottom: -18px;
+    width: 138px;
+    right: -10px;
+    bottom: -20px;
   }
   .remote-hint {
     display: none;
