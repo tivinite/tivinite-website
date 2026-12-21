@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — TiviNite</title>
+  <meta name="description" content="Privacy Policy for TiviNite (com.tivinite.player)." />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/logo.png" alt="TiviNite logo" />
+        <span>TiviNite</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="terms.html">Terms</a>
+        <a href="delete-account.html">Account Deletion</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="doc-page">
+    <div class="container">
+      <article class="doc-card">
+        <h1>Privacy Policy</h1>
+        <p class="doc-meta">Effective Date: December 21, 2026 &bull; App: TiviNite (<code>com.tivinite.player</code>)</p>
+
+        <p>
+          TiviNite ("we", "our", or "the App") is a bring-your-own-playlist (BYO) media player. We respect your privacy
+          and design TiviNite so that your media playlists, credentials, EPG data, recordings, and preferences remain
+          under your control.
+        </p>
+
+        <h2>1. Local-First Architecture (Core Player)</h2>
+        <p>
+          When you use TiviNite without optional Cloud Sync, no account is required. Playlist URLs, Xtream/Stalker
+          credentials, EPG schedules, watch history, favorites, recordings, and app settings are stored locally on your
+          device. Media streams are fetched directly from the servers you configure; TiviNite does not operate a central
+          server that proxies, logs, or stores your media streams.
+        </p>
+
+        <h2>2. Optional Features &amp; Data Handling</h2>
+        <ul>
+          <li>
+            <strong>Optional Cloud Sync (Google Drive AppData):</strong> If you choose to enable Cloud Sync under
+            <em>Settings &rarr; Services &rarr; Cloud Sync</em>, the App requests Google Sign-In with the minimal
+            non-sensitive scope <code>https://www.googleapis.com/auth/drive.appdata</code> (plus basic profile/email to
+            display your signed-in account). Your backup payload is end-to-end encrypted on your device before being
+            uploaded to your own private Google Drive <code>appData</code> folder. TiviNite cannot read your encrypted
+            backup. If you select automatic key backup on Android, a random 256-bit key is stored via Google Play
+            Services Block Store; if you select a custom passphrase, your passphrase never leaves your devices.
+          </li>
+          <li>
+            <strong>Sync Revision Metadata (Optional Firebase):</strong> On builds where Cloud Sync push-revision is
+            enabled, a minimal sync revision record (<code>rev</code>, <code>updatedAt</code>, and an opaque
+            <code>deviceId</code>) is stored under your Firebase Auth UID so your other devices know when a newer
+            encrypted Drive backup is available.
+          </li>
+          <li>
+            <strong>Voice Search &amp; Commands (Optional Microphone):</strong> If you activate voice search, Android
+            requests the <code>RECORD_AUDIO</code> permission and streams audio ephemerally to your device's configured
+            <code>SpeechRecognizer</code> service (for example, Google TV Search) to obtain transcribed text. TiviNite
+            does not record, store, or transmit voice audio to TiviNite servers.
+          </li>
+          <li>
+            <strong>Optional WireGuard VPN Client:</strong> TiviNite includes an opt-in WireGuard VPN client using
+            configurations supplied exclusively by you. TiviNite does not operate VPN servers, does not inspect or log
+            network traffic, and does not redirect traffic for ads or analytics.
+          </li>
+          <li>
+            <strong>Local Media Server &amp; Storage:</strong> Accessing local video folders uses Android's Storage
+            Access Framework (SAF) only for folders you explicitly grant.
+          </li>
+        </ul>
+
+        <h2>3. Data Sharing &amp; Advertising</h2>
+        <p>
+          We do <strong>not</strong> sell your personal information, and we do <strong>not</strong> share your
+          playlists, viewing history, or Google Drive backup data with third-party advertisers or data brokers.
+          TiviNite's use of information received from Google APIs adheres to the
+          <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>,
+          including the Limited Use requirements.
+        </p>
+
+        <h2>4. Data Security</h2>
+        <p>
+          All communications with Google Drive, Firebase, and HTTPS playlist endpoints are encrypted in transit using
+          TLS. Cloud Sync backups are additionally end-to-end encrypted on-device before upload.
+        </p>
+
+        <h2>5. Data Retention &amp; Deletion</h2>
+        <p>
+          Local data remains on your device until you clear app data or uninstall TiviNite. If you used Cloud Sync, you
+          can permanently delete your encrypted Drive backup, Block Store key, sync revision record, and revoke Google
+          access at any time in-app via <strong>Settings &rarr; Services &rarr; Cloud Sync &rarr; Delete cloud sync
+          account &amp; data</strong>, or by following our <a href="delete-account.html">Account Deletion guide</a>.
+        </p>
+
+        <h2>6. Children's Privacy</h2>
+        <p>
+          TiviNite is not directed to children under 13 and does not knowingly collect personal information from
+          children.
+        </p>
+
+        <h2>7. Changes to This Policy</h2>
+        <p>
+          We may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated
+          effective date.
+        </p>
+
+        <h2>8. Contact Us</h2>
+        <p>
+          If you have any questions about this Privacy Policy or your data, please contact us at
+          <a href="mailto:support@tivinite.com">support@tivinite.com</a>.
+        </p>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <span>&copy; 2026 TiviNite</span>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="terms.html">Terms of Use</a>
+          <a href="delete-account.html">Account Deletion</a>
+          <a href="support.html">Support</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

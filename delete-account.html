@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Account &amp; Cloud Sync Data Deletion — TiviNite</title>
+  <meta name="description" content="How to delete your TiviNite Cloud Sync account and associated data." />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/logo.png" alt="TiviNite logo" />
+        <span>TiviNite</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="doc-page">
+    <div class="container">
+      <article class="doc-card">
+        <h1>Account &amp; Cloud Sync Data Deletion</h1>
+        <p class="doc-meta">App: TiviNite (<code>com.tivinite.player</code>)</p>
+
+        <p>
+          TiviNite does not require an account for normal media playback. If you opted in to
+          <strong>Cloud Sync</strong> with Google Sign-In, you can delete your Cloud Sync account and all associated
+          cloud data at any time using either method below.
+        </p>
+
+        <h2>Option 1: Instant In-App Deletion (Recommended)</h2>
+        <ol>
+          <li>Open <strong>TiviNite</strong> on your device.</li>
+          <li>Go to <strong>Settings &rarr; Services &rarr; Cloud Sync</strong>.</li>
+          <li>Select <strong>Delete cloud sync account &amp; data</strong> and confirm (no passphrase required).</li>
+        </ol>
+
+        <h2>Option 2: Request Deletion by Email</h2>
+        <p>
+          If you no longer have the app installed, email
+          <a href="mailto:support@tivinite.com?subject=TiviNite%20Cloud%20Sync%20Account%20Deletion%20Request">support@tivinite.com</a>
+          from the Google email address you used for Cloud Sync with the subject
+          <code>TiviNite Cloud Sync Account Deletion Request</code>. We will process your deletion request within 7 days.
+          You can also revoke TiviNite's Google Drive access directly in your
+          <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">Google Account Permissions</a>.
+        </p>
+
+        <h2>What Data Is Deleted</h2>
+        <ul>
+          <li>Encrypted backup files stored in your Google Drive <code>appData</code> folder (<code>IptvPlayerBackups/iptv_backup.enc</code>).</li>
+          <li>Any automatic encryption key stored in Android Block Store for your account.</li>
+          <li>Your Firebase Cloud Sync revision metadata (<code>users/{uid}/driveSync</code>) and Firebase Auth record, where applicable.</li>
+          <li>TiviNite's Google Sign-In access grant on your device.</li>
+        </ul>
+
+        <h2>What Data Is Retained</h2>
+        <p>
+          <strong>None.</strong> No cloud sync data or account identifiers are retained after deletion is completed.
+          Local playlists and settings saved only on your device remain unaffected until you clear app data or
+          uninstall the app.
+        </p>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <span>&copy; 2026 TiviNite</span>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Use</a>
+          <a href="support.html">Support</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
