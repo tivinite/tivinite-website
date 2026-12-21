@@ -23,10 +23,10 @@
         <span class="brand-tag">TV Player</span>
       </a>
       <nav class="nav-links" aria-label="Main navigation">
+        <a href="#demo">Live Demo</a>
         <a href="#experience">UX Tour</a>
         <a href="#features">Features</a>
         <a href="#platforms">Platforms</a>
-        <a href="#setup">Setup</a>
         <a href="#faq">FAQ</a>
         <a href="support.html">Support</a>
       </nav>
@@ -53,8 +53,8 @@
           phone QR remote control, and seamless background playlist casting — all for your own playlists.
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#experience">Explore the UX</a>
-          <a class="btn btn-secondary" href="support.html">Setup &amp; Support</a>
+          <a class="btn btn-primary" href="#demo">Interactive Playback Demo</a>
+          <a class="btn btn-secondary" href="#experience">Explore the UX</a>
         </div>
         <div class="disclaimer-bar">
           <strong>Bring-Your-Own-Content Player:</strong> TiviNite is strictly a media player application. It does
@@ -99,6 +99,93 @@
                   <span>Cast playlists to your TV while keeping background playback and sync active.</span>
                 </div>
               </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="demo">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Interactive App Demo</span>
+          <h2>Walk Through the Playback Journey</h2>
+          <p>Switch between Mobile and TV view, tap any step, or swipe on your phone to see how TiviNite flows from playlist setup to fullscreen playback and casting.</p>
+        </div>
+
+        <div class="journey-wrap reveal" data-journey>
+          <div>
+            <div class="journey-toolbar">
+              <div class="device-switch" role="group" aria-label="Demo device view">
+                <button class="device-btn" type="button" data-device-mode="mobile">Mobile View</button>
+                <button class="device-btn active" type="button" data-device-mode="tv">TV View</button>
+              </div>
+              <div class="journey-controls">
+                <button class="ctrl-btn" type="button" data-journey-prev aria-label="Previous step">&larr;</button>
+                <button class="ctrl-btn" type="button" data-journey-toggle>Pause</button>
+                <button class="ctrl-btn" type="button" data-journey-next aria-label="Next step">&rarr;</button>
+              </div>
+            </div>
+
+            <div class="journey-steps">
+              <button class="journey-step active" type="button" data-journey-step="0">
+                <div class="journey-step-head">
+                  <span class="journey-step-num">1</span>
+                  <h4>Add Playlist via App Remote QR</h4>
+                </div>
+                <p>Scan the QR code from your phone to paste M3U, Xtream Codes, or Stalker URLs effortlessly.</p>
+                <div class="journey-progress"></div>
+              </button>
+
+              <button class="journey-step" type="button" data-journey-step="1">
+                <div class="journey-step-head">
+                  <span class="journey-step-num">2</span>
+                  <h4>Browse Live Channels &amp; Mini-Player</h4>
+                </div>
+                <p>Scroll groups and EPG timelines with an instant live preview — on mobile or 3-pane TV guide.</p>
+                <div class="journey-progress"></div>
+              </button>
+
+              <button class="journey-step" type="button" data-journey-step="2">
+                <div class="journey-step-head">
+                  <span class="journey-step-num">3</span>
+                  <h4>Watch in Fullscreen Cinema HUD</h4>
+                </div>
+                <p>4K/FPS/HDR telemetry badges, Auto Frame Rate, Deinterlacing, Audio &amp; Subtitle controls.</p>
+                <div class="journey-progress"></div>
+              </button>
+
+              <button class="journey-step" type="button" data-journey-step="3">
+                <div class="journey-step-head">
+                  <span class="journey-step-num">4</span>
+                  <h4>Cast &amp; Background Play Anywhere</h4>
+                </div>
+                <p>Cast playlists to your TV while keeping background playback and encrypted Drive sync active.</p>
+                <div class="journey-progress"></div>
+              </button>
+            </div>
+          </div>
+
+          <div class="demo-stage-col">
+            <div class="demo-device mode-tv" data-demo-device>
+              <div class="demo-notch" aria-hidden="true"></div>
+              <div class="demo-screen" data-demo-screen>
+                <img class="active" src="assets/phone-remote-qr.jpg" alt="Step 1: Add playlist via App Remote QR" />
+                <img src="assets/epg-miniplayer.jpg" alt="Step 2: Browse live channels and EPG mini-player" loading="lazy" />
+                <img src="assets/fullscreen-player.jpg" alt="Step 3: Fullscreen 4K HDR player HUD" loading="lazy" />
+                <img src="assets/casting-background.jpg" alt="Step 4: Background playlist casting to TV" loading="lazy" />
+                <div class="demo-overlay-bar">
+                  <div class="demo-step-pill" data-demo-pill>Step 1 of 4 • Quick Setup</div>
+                  <strong data-demo-title>Add Playlist via App Remote QR</strong>
+                  <span data-demo-desc>Scan on your phone to paste M3U, Xtream, or Stalker links without TV typing.</span>
+                </div>
+              </div>
+            </div>
+            <div class="demo-dots" aria-label="Demo step indicators">
+              <button class="demo-dot active" type="button" data-demo-dot="0" aria-label="Step 1"></button>
+              <button class="demo-dot" type="button" data-demo-dot="1" aria-label="Step 2"></button>
+              <button class="demo-dot" type="button" data-demo-dot="2" aria-label="Step 3"></button>
+              <button class="demo-dot" type="button" data-demo-dot="3" aria-label="Step 4"></button>
             </div>
           </div>
         </div>

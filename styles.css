@@ -751,6 +751,303 @@ details.faq p {
   font-size: 0.95rem;
 }
 
+/* Interactive Playback Journey Demo */
+.journey-wrap {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 36px;
+  align-items: center;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 32px;
+  box-shadow: var(--shadow-lg);
+  backdrop-filter: blur(16px);
+}
+
+.journey-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.device-switch {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  gap: 4px;
+}
+
+.device-btn {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.83rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.device-btn.active {
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  color: #fff;
+  box-shadow: 0 4px 14px var(--accent-glow);
+}
+
+.journey-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ctrl-btn {
+  height: 36px;
+  min-width: 36px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card-solid);
+  color: var(--text);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.ctrl-btn:hover {
+  border-color: var(--accent-bright);
+  transform: translateY(-1px);
+}
+
+.journey-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.journey-step {
+  text-align: left;
+  width: 100%;
+  padding: 16px 18px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.journey-step:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-elevated);
+}
+
+.journey-step.active {
+  border-color: var(--accent-bright);
+  background: var(--warning-bg);
+}
+
+.journey-step-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.journey-step-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  color: var(--text-muted);
+  font-size: 0.76rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.journey-step.active .journey-step-num {
+  background: var(--accent);
+  border-color: transparent;
+  color: #fff;
+}
+
+.journey-step h4 {
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.journey-step p {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  padding-left: 34px;
+}
+
+.journey-progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-cyan));
+}
+
+.journey-step.active .journey-progress {
+  animation: stepFill 5s linear forwards;
+}
+
+.journey-wrap.paused .journey-step.active .journey-progress {
+  animation-play-state: paused;
+}
+
+@keyframes stepFill {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+.demo-stage-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Realistic Phone & TV Demo Frame */
+.demo-device {
+  width: 100%;
+  max-width: 560px;
+  border-radius: 22px;
+  padding: 12px;
+  background: linear-gradient(155deg, #273147, #0c1018 55%, #1d2638);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+  transition: max-width 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.35s ease;
+  touch-action: pan-y;
+}
+
+.demo-device.mode-mobile {
+  max-width: 310px;
+  border-radius: 38px;
+  padding: 12px 11px 14px;
+}
+
+.demo-notch {
+  display: none;
+  width: 84px;
+  height: 18px;
+  border-radius: 999px;
+  background: #05070b;
+  margin: 0 auto 8px;
+}
+
+.demo-device.mode-mobile .demo-notch {
+  display: block;
+}
+
+.demo-screen {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #07090e;
+  aspect-ratio: 16 / 9;
+  transition: aspect-ratio 0.35s ease, border-radius 0.35s ease;
+}
+
+.demo-device.mode-mobile .demo-screen {
+  aspect-ratio: 9 / 16;
+  border-radius: 26px;
+}
+
+.demo-screen img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.03);
+  transition: opacity 0.45s ease, transform 0.55s ease;
+}
+
+.demo-screen img.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.demo-overlay-bar {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(7, 9, 14, 0.84);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #f8fafc;
+  font-size: 0.82rem;
+  z-index: 3;
+}
+
+.demo-overlay-bar .demo-step-pill {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #60a5fa;
+  margin-bottom: 2px;
+}
+
+.demo-overlay-bar strong {
+  display: block;
+  font-size: 0.9rem;
+  color: #fff;
+}
+
+.demo-overlay-bar span {
+  color: #cbd5e1;
+  font-size: 0.78rem;
+}
+
+.demo-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.demo-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  border: none;
+  background: var(--border-strong);
+  cursor: pointer;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.demo-dot.active {
+  width: 24px;
+  background: var(--accent);
+}
+
 /* Scroll Reveal Animations */
 .reveal {
   opacity: 0;
@@ -876,6 +1173,13 @@ footer {
 }
 
 @media (max-width: 920px) {
+  .journey-wrap {
+    grid-template-columns: 1fr;
+    padding: 22px;
+  }
+  .demo-stage-col {
+    order: -1;
+  }
   .spotlight,
   .spotlight.reverse {
     grid-template-columns: 1fr;
@@ -890,6 +1194,22 @@ footer {
 }
 
 @media (max-width: 640px) {
+  .hero {
+    padding: 46px 0 36px;
+  }
+  section {
+    padding: 56px 0;
+  }
+  .journey-wrap {
+    padding: 18px 14px;
+    gap: 20px;
+  }
+  .demo-device.mode-mobile {
+    max-width: 280px;
+  }
+  .journey-step {
+    padding: 12px 14px;
+  }
   .grid-3 {
     grid-template-columns: 1fr;
   }
