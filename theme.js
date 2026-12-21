@@ -1,48 +1,79 @@
 (function () {
   const STORAGE_KEY = "tivinite-theme";
   const root = document.documentElement;
+  const mediaQuery = window.matchMedia
+    ? window.matchMedia("(prefers-color-scheme: light)")
+    : null;
 
-  function resolveInitialTheme() {
+  function getSavedTheme() {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved === "light" || saved === "dark") return saved;
     } catch (_) {}
-    if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) {
-      return "light";
+    return null;
+  }
+
+  function getSystemTheme() {
+    return mediaQuery && mediaQuery.matches ? "light" : "dark";
+  }
+
+  function updateToggleButtons(theme) {
+    const nextLabel = theme === "dark" ? "Day" : "Dark";
+    const aria = theme === "dark" ? "Switch to day (light) mode" : "Switch to dark mode";
+    document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
+      btn.setAttribute("aria-label", aria);
+      btn.setAttribute("title", aria);
+      btn.setAttribute("aria-pressed", theme === "light" ? "true" : "false");
+      const label = btn.querySelector(".theme-label");
+      if (label) label.textContent = nextLabel;
+    });
+  }
+
+  function applyTheme(theme, persist) {
+    const resolved = theme === "light" ? "light" : "dark";
+    root.setAttribute("data-theme", resolved);
+    root.style.colorScheme = resolved;
+    if (document.body) {
+      document.body.setAttribute("data-theme", resolved);
     }
-    return "dark";
+    if (persist) {
+      try {
+        localStorage.setItem(STORAGE_KEY, resolved);
+      } catch (_) {}
+    }
+    updateToggleButtons(resolved);
   }
 
-  function applyTheme(theme) {
-    root.setAttribute("data-theme", theme);
-    try {
-      localStorage.setItem(STORAGE_KEY, theme);
-    } catch (_) {}
-    document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
-      btn.setAttribute(
-        "aria-label",
-        theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
-      );
-      btn.setAttribute(
-        "title",
-        theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
-      );
-    });
+  // Apply immediately in <head> to avoid FOUC without locking out OS theme changes.
+  applyTheme(getSavedTheme() || getSystemTheme(), false);
+
+  // Follow live OS theme changes when user hasn't explicitly chosen a theme.
+  if (mediaQuery) {
+    const onSystemChange = (event) => {
+      if (!getSavedTheme()) {
+        applyTheme(event.matches ? "light" : "dark", false);
+      }
+    };
+    if (typeof mediaQuery.addEventListener === "function") {
+      mediaQuery.addEventListener("change", onSystemChange);
+    } else if (typeof mediaQuery.addListener === "function") {
+      mediaQuery.addListener(onSystemChange);
+    }
   }
 
-  applyTheme(resolveInitialTheme());
+  // Delegated click handler ensures toggles always work regardless of render timing.
+  document.addEventListener("click", (event) => {
+    const btn = event.target.closest ? event.target.closest("[data-theme-toggle]") : null;
+    if (!btn) return;
+    event.preventDefault();
+    const current = root.getAttribute("data-theme") === "light" ? "light" : "dark";
+    applyTheme(current === "dark" ? "light" : "dark", true);
+  });
 
-  document.addEventListener("DOMContentLoaded", function () {
-    applyTheme(root.getAttribute("data-theme") || "dark");
+  document.addEventListener("DOMContentLoaded", () => {
+    applyTheme(root.getAttribute("data-theme") || getSavedTheme() || getSystemTheme(), false);
 
-    document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-        applyTheme(next);
-      });
-    });
-
-    // Scroll reveal animations
+    // Staggered scroll-reveal animations
     const reveals = document.querySelectorAll(".reveal");
     if ("IntersectionObserver" in window && reveals.length) {
       const observer = new IntersectionObserver(
@@ -54,58 +85,45 @@
             }
           });
         },
-        { threshold: 0.1, rootMargin: "0px 0px -30px 0px" }
+        { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
       );
-      reveals.forEach((el) => observer.observe(el));
+      reveals.forEach((el, idx) => {
+        if (!el.style.getPropertyValue("--reveal-delay")) {
+          const siblingIndex = Array.from(el.parentElement ? el.parentElement.children : []).indexOf(el);
+          const delay = siblingIndex >= 0 ? Math.min(siblingIndex * 70, 350) : Math.min((idx % 4) * 70, 210);
+          el.style.setProperty("--reveal-delay", `${delay}ms`);
+        }
+        observer.observe(el);
+      });
     } else {
       reveals.forEach((el) => el.classList.add("visible"));
     }
 
-    // Hero TV / Mobile Device Demo switcher (defaults to Mobile View on mobile screens)
-    const heroDemo = document.querySelector("[data-hero-demo]");
-    if (heroDemo) {
-      const device = heroDemo.querySelector("[data-demo-device]");
-      const modeTriggers = Array.from(heroDemo.querySelectorAll("[data-device-mode]"));
-      const imgs = Array.from(heroDemo.querySelectorAll("[data-img-mode]"));
-      const pill = heroDemo.querySelector("[data-demo-pill]");
-      const title = heroDemo.querySelector("[data-demo-title]");
-      const desc = heroDemo.querySelector("[data-demo-desc]");
+    // Subtle pointer-driven 3D tilt on desktop hover (respects reduced motion)
+    const reduceMotion =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const finePointer =
+      window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-      const copy = {
-        tv: {
-          pill: "Android TV & Smart TV",
-          title: "3-Pane EPG & Live Mini-Player",
-          desc: "Mini-player preview on left, EPG program info on right, and full-height timeline below.",
-        },
-        mobile: {
-          pill: "Android Phone & Tablet",
-          title: "Mobile Playback Journey",
-          desc: "Live player on top with instant Cast, Audio, Subtitles, and quick channel switching below.",
-        },
-      };
-
-      function setMode(mode) {
-        if (device) {
-          device.classList.toggle("mode-mobile", mode === "mobile");
-          device.classList.toggle("mode-tv", mode === "tv");
-        }
-        modeTriggers.forEach((el) => {
-          el.classList.toggle("active", el.getAttribute("data-device-mode") === mode);
+    if (!reduceMotion && finePointer) {
+      document.querySelectorAll(".tilt-stage").forEach((stage) => {
+        let rafId = null;
+        stage.addEventListener("mousemove", (e) => {
+          const rect = stage.getBoundingClientRect();
+          const px = (e.clientX - rect.left) / rect.width - 0.5;
+          const py = (e.clientY - rect.top) / rect.height - 0.5;
+          if (rafId) cancelAnimationFrame(rafId);
+          rafId = requestAnimationFrame(() => {
+            stage.style.setProperty("--rx", `${(-py * 5).toFixed(2)}deg`);
+            stage.style.setProperty("--ry", `${(px * 6).toFixed(2)}deg`);
+          });
         });
-        imgs.forEach((img) => {
-          img.classList.toggle("active", img.getAttribute("data-img-mode") === mode);
+        stage.addEventListener("mouseleave", () => {
+          if (rafId) cancelAnimationFrame(rafId);
+          stage.style.setProperty("--rx", "0deg");
+          stage.style.setProperty("--ry", "0deg");
         });
-        const info = copy[mode] || copy.tv;
-        if (pill) pill.textContent = info.pill;
-        if (title) title.textContent = info.title;
-        if (desc) desc.textContent = info.desc;
-      }
-
-      modeTriggers.forEach((el) => {
-        el.addEventListener("click", () => setMode(el.getAttribute("data-device-mode")));
       });
-
-      setMode(window.innerWidth <= 768 ? "mobile" : "tv");
     }
   });
 })();
