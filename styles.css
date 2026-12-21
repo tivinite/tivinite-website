@@ -678,30 +678,6 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: block; }
   pointer-events: none;
 }
 
-.remote-hint {
-  position: absolute;
-  left: -4px;
-  top: 10%;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: var(--bg-card-solid);
-  border: 1px solid var(--border-strong);
-  color: var(--accent-bright);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  box-shadow: var(--shadow-card);
-  opacity: 0.94;
-  pointer-events: none;
-  transition: opacity 0.2s ease, transform 0.2s ease;
-}
-
-.remote-hand-widget:hover .remote-hint {
-  opacity: 1;
-  transform: translateY(-2px);
-}
-
 .click-ripple,
 .signal-arcs .arc {
   opacity: 0;
@@ -1289,8 +1265,5 @@ footer {
     width: 138px;
     right: -10px;
     bottom: -20px;
-  }
-  .remote-hint {
-    display: none;
   }
 }
