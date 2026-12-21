@@ -1,17 +1,54 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-design="01" data-text-size="normal" data-contrast="normal">
+<html lang="en" data-theme="dark" data-text-size="normal" data-contrast="normal">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="dark light" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="theme-color" content="#0f1720" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f4f7f6" media="(prefers-color-scheme: light)" />
   <title>Account &amp; Cloud Sync Data Deletion — TiviNite</title>
-  <meta name="description" content="How to delete your TiviNite Cloud Sync account and associated data." />
+  <meta name="description" content="Instructions to delete your TiviNite Cloud Sync account, encrypted Google Drive backup, Block Store key, and sync metadata." />
+  <link rel="canonical" href="https://tivinite.com/delete-account.html" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://tivinite.com/llms.txt" />
   <link rel="icon" type="image/png" href="assets/logo.png" />
-  <link rel="stylesheet" href="styles.css?v=8" />
-  <link rel="stylesheet" href="designs.css?v=8" />
-  <script src="theme.js?v=8"></script>
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="TiviNite" />
+  <meta property="og:title" content="Account & Cloud Sync Data Deletion — TiviNite" />
+  <meta property="og:description" content="How to permanently delete your TiviNite Cloud Sync account and associated data." />
+  <meta property="og:url" content="https://tivinite.com/delete-account.html" />
+  <meta property="og:image" content="https://tivinite.com/assets/slide-1-epg.jpg" />
+  <meta property="og:image:alt" content="TiviNite Media & IPTV Player" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Account & Cloud Sync Data Deletion — TiviNite" />
+  <meta name="twitter:description" content="How to permanently delete your TiviNite Cloud Sync account and data." />
+  <meta name="twitter:image" content="https://tivinite.com/assets/slide-1-epg.jpg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Account & Cloud Sync Data Deletion — TiviNite",
+        "url": "https://tivinite.com/delete-account.html",
+        "description": "How to delete your TiviNite Cloud Sync account and associated data."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tivinite.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Account Deletion", "item": "https://tivinite.com/delete-account.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="styles.css?v=9" />
+  <script src="theme.js?v=9"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <div class="bg-ambient" aria-hidden="true"><div class="orb orb-1"></div><div class="orb orb-2"></div></div>
   <header class="nav">
     <div class="container nav-inner">
@@ -26,6 +63,8 @@
         <a href="support.html">Support</a>
       </nav>
       <div class="nav-actions">
+        <button class="a11y-btn" type="button" data-text-toggle aria-label="Text size: normal. Click to change.">A</button>
+        <button class="a11y-btn" type="button" data-contrast-toggle aria-pressed="false" aria-label="Toggle high contrast mode">Contrast</button>
         <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to day (light) mode">
           <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
           <svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -35,7 +74,7 @@
     </div>
   </header>
 
-  <main class="doc-page">
+  <main id="main-content" class="doc-page">
     <div class="container">
       <article class="doc-card">
         <h1>Account &amp; Cloud Sync Data Deletion</h1>

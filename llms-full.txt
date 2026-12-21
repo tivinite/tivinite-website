@@ -1,0 +1,66 @@
+# TiviNite — Full Product & Technical Reference
+
+> TiviNite (`com.tivinite.player`) is an independent, bring-your-own-playlist (BYO) Media & IPTV Player. It does **not** include, provide, sell, host, or endorse any TV channels, playlists, IPTV subscriptions, EPG feeds, or copyrighted streams. Users are solely responsible for supplying their own legal content.
+
+## Overview
+- **Product Name:** TiviNite
+- **Category:** Media Player / IPTV Player
+- **Android Package Name:** `com.tivinite.player`
+- **Canonical Website:** https://tivinite.com/
+- **Support Contact:** support@tivinite.com
+
+## Platform Availability
+### Available Now
+- Android TV & Google TV
+- NVIDIA Shield TV
+- Android Phones & Tablets
+- Android Auto (Radio, Podcasts & Audiobooks)
+
+### Coming Soon
+- Samsung Tizen OS
+- macOS
+- Linux
+- Windows
+
+## Supported Playlist, EPG & Media Standards
+- **Playlists:** M3U, M3U8, Xtream Codes API, Stalker Portal, Local Storage Access Framework (SAF) folders
+- **EPG:** XMLTV schedules with timeline grid, catch-up archive playback, and scheduled background recording
+- **Playback & DRM:** Adaptive streaming with custom HTTP headers, ClearKey and Widevine L3 DRM support where legally authorized by the user's source
+
+## Playback, UI & Remote Features
+- **3-Pane EPG & Mini-Player:** Left icon navigation rail, playlist/group sidebar, top-left live mini-player preview, top-right program metadata, and fast lazy-loaded timeline grid below.
+- **Expanded TV Guide:** Full-width schedule timeline with live mini-player, catch-up clock markers, and quick channel switching.
+- **Fullscreen Cinema HUD:** Minimal overlays with weather/clock/lock/cast controls, live telemetry badges (4K/FHD, FPS, HDR, 5.1/Stereo), and extended quick-switch history cards.
+- **Video & Audio Controls:** Auto Frame Rate (AFR) display mode matching, 1080i/576i deinterlacing (Auto/Always/Off), HDR controls, HDMI audio passthrough, PCM 5.1 upmix, and Multi-View.
+- **App Remote QR:** Built-in local Wi-Fi QR server allowing users to scan from a phone to paste long M3U/Xtream/Stalker URLs and navigate the TV without on-screen keyboards.
+- **Remote Customization:** Independent short-press and long-press button mapping for Player and TV Guide, including Channel +/-, Page +/-, and Media Next/Previous routing.
+- **Casting & Background Audio:** Cast Connect TV casting and background playback for radio, podcasts, and audiobooks with lock-screen/notification media controls and Android Auto support.
+- **Accessibility & Localization:** 33+ languages with full RTL layout support, Dark & Day themes, high-contrast WCAG AAA mode, scalable text sizes (`normal`, `large`, `xlarge`), and strong keyboard/TV remote D-pad focus rings.
+
+## Privacy & Optional Cloud Sync
+- **Core Player (No Account Needed):** Playlist URLs, credentials, EPG schedules, favorites, recordings, and watch history are stored locally on the user's device. Streams connect directly to user-configured servers.
+- **Optional Cloud Sync:** Uses Google Sign-In with the minimal non-sensitive scope `https://www.googleapis.com/auth/drive.appdata`. Backups are encrypted client-side on the user's device before upload to their private Google Drive `appData` folder.
+- **Data Deletion:** Users can permanently delete all Cloud Sync data instantly in-app via **Settings -> Services -> Cloud Sync -> Delete cloud sync account & data**, or request deletion by emailing `support@tivinite.com` (documented at https://tivinite.com/delete-account.html).
+- **Optional Voice Search:** Ephemeral handoff to the device's system `SpeechRecognizer` only when activated by the user; audio is never stored or sent to TiviNite servers.
+- **Optional WireGuard VPN:** User-supplied configurations only; TiviNite operates no VPN servers and logs no traffic.
+
+## Frequently Asked Questions
+### Does TiviNite include TV channels or playlists?
+No. TiviNite is strictly a media player application. Users must supply their own legal playlists or local media files.
+
+### Does TiviNite see or collect my playlists?
+No. Playlists remain local on the device. If optional Cloud Sync is enabled, backup payloads are end-to-end encrypted on device before being uploaded to the user's private Google Drive `appData` folder.
+
+### How do I delete my Cloud Sync data?
+Open **Settings -> Services -> Cloud Sync -> Delete cloud sync account & data** in the app, or follow the instructions at https://tivinite.com/delete-account.html.
+
+### How do I get support?
+Email `support@tivinite.com` or visit https://tivinite.com/support.html.
+
+## Official Links
+- Home: https://tivinite.com/
+- Support & Setup Guide: https://tivinite.com/support.html
+- Privacy Policy: https://tivinite.com/privacy.html
+- Terms of Use: https://tivinite.com/terms.html
+- Account & Data Deletion: https://tivinite.com/delete-account.html
+- Sitemap: https://tivinite.com/sitemap.xml

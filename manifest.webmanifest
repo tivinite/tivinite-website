@@ -1,0 +1,16 @@
+{
+  "name": "TiviNite",
+  "short_name": "TiviNite",
+  "description": "Fast, private Media & IPTV Player for Android TV, Google TV, NVIDIA Shield, Android, and Android Auto. Media player only — no channels or playlists included.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f1720",
+  "theme_color": "#0f1720",
+  "icons": [
+    {
+      "src": "assets/logo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}

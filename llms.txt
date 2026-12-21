@@ -1,0 +1,29 @@
+# TiviNite
+
+> TiviNite (`com.tivinite.player`) is a fast, private bring-your-own-playlist (BYO) Media & IPTV Player built for living-room TVs, phones, tablets, and Android Auto. TiviNite does NOT provide, host, sell, or include any TV channels, playlists, EPG feeds, or media streams.
+
+## Key Facts
+- **Type:** Standalone Media & IPTV Player (bring-your-own-content)
+- **Package ID:** `com.tivinite.player`
+- **Website:** https://tivinite.com/
+- **Support Email:** support@tivinite.com
+- **Available Platforms:** Android TV, Google TV, NVIDIA Shield TV, Android Phone & Tablet, Android Auto (Radio & Podcasts)
+- **Coming Soon Platforms:** Samsung Tizen OS, macOS, Linux, Windows
+
+## Core Features
+- Multi-source playlists: M3U / M3U8, Xtream Codes, Stalker Portal, and local SAF folders
+- 3-pane TV Guide (EPG) with live mini-player preview, XMLTV timelines, catch-up, and scheduled recordings
+- Video & audio engine: Auto Frame Rate (AFR), 1080i/576i deinterlacing, HDR10, HDMI audio passthrough, PCM 5.1 upmix, Multi-View
+- VOD movies & series with subtitles, audio tracks, and optional TMDb cast details
+- Built-in App Remote QR local web remote + independent Player & TV Guide remote button remapping
+- Background playlist casting & Android Auto background audio playback
+- 33+ languages with full RTL layout support and accessible font/contrast controls
+- Local-first privacy with optional client-side end-to-end encrypted Google Drive `appData` Cloud Sync
+
+## Pages
+- [Home](https://tivinite.com/): Overview, 4-screen real-app showcase, features, platforms, and FAQ
+- [Support & Setup Guide](https://tivinite.com/support.html): Playlist setup, AFR/deinterlace/audio tips, remote customization, and contact details
+- [Privacy Policy](https://tivinite.com/privacy.html): Local-first data handling, optional Google Drive Cloud Sync, voice search, and WireGuard VPN disclosures
+- [Terms of Use](https://tivinite.com/terms.html): Software license and BYO content responsibility notice
+- [Account & Cloud Sync Data Deletion](https://tivinite.com/delete-account.html): Instant in-app and email deletion instructions
+- [Full Documentation for LLMs](https://tivinite.com/llms-full.txt): Complete structured reference for AI assistants and search engines

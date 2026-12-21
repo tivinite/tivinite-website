@@ -1,15 +1,128 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-design="01" data-text-size="normal" data-contrast="normal">
+<html lang="en" data-theme="dark" data-text-size="normal" data-contrast="normal">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="dark light" />
-  <title>TiviNite — Media &amp; IPTV Player</title>
-  <meta name="description" content="TiviNite is a fast, private media &amp; IPTV player with 3-pane EPG, mini-player, App Remote QR, and background casting." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="theme-color" content="#0f1720" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f4f7f6" media="(prefers-color-scheme: light)" />
+  <title>TiviNite — Fast, Private Media &amp; IPTV Player</title>
+  <meta name="description" content="TiviNite is a fast, private bring-your-own-playlist Media &amp; IPTV Player for Android TV, Google TV, NVIDIA Shield, Android, and Android Auto. Supports M3U, Xtream Codes, Stalker Portal, 3-pane EPG, mini-player, HDR, AFR, and App Remote QR. No channels or playlists included." />
+  <meta name="keywords" content="TiviNite, IPTV player, media player, Android TV IPTV player, Google TV player, NVIDIA Shield IPTV, M3U player, Xtream Codes player, Stalker Portal player, EPG TV guide, catch-up, Auto Frame Rate" />
+  <link rel="canonical" href="https://tivinite.com/" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://tivinite.com/llms.txt" />
   <link rel="icon" type="image/png" href="assets/logo.png" />
-  <link rel="stylesheet" href="styles.css?v=8" />
-  <link rel="stylesheet" href="designs.css?v=8" />
-  <script src="theme.js?v=8"></script>
+  <link rel="apple-touch-icon" href="assets/logo.png" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="TiviNite" />
+  <meta property="og:title" content="TiviNite — Fast, Private Media &amp; IPTV Player" />
+  <meta property="og:description" content="Bring-your-own-playlist Media &amp; IPTV Player with 3-pane EPG, live mini-player, 4K HDR fullscreen HUD, App Remote QR, and background casting. No channels included." />
+  <meta property="og:url" content="https://tivinite.com/" />
+  <meta property="og:image" content="https://tivinite.com/assets/slide-1-epg.jpg" />
+  <meta property="og:image:alt" content="TiviNite 3-pane EPG with live mini-player preview" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="TiviNite — Fast, Private Media &amp; IPTV Player" />
+  <meta name="twitter:description" content="Fast, private Media &amp; IPTV Player with 3-pane EPG, mini-player, App Remote QR, and background casting. No channels included." />
+  <meta name="twitter:image" content="https://tivinite.com/assets/slide-1-epg.jpg" />
+
+  <!-- Structured Data (Schema.org JSON-LD) for Search Engines & AI Answers -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "TiviNite",
+        "url": "https://tivinite.com/",
+        "logo": "https://tivinite.com/assets/logo.png",
+        "email": "support@tivinite.com",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "customer support",
+          "email": "support@tivinite.com",
+          "url": "https://tivinite.com/support.html"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "name": "TiviNite",
+        "url": "https://tivinite.com/",
+        "inLanguage": "en",
+        "description": "Official website for TiviNite, a bring-your-own-playlist Media & IPTV Player."
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "TiviNite",
+        "applicationCategory": "MultimediaApplication",
+        "applicationSubCategory": "Media & IPTV Player",
+        "operatingSystem": "Android TV, Google TV, Android, Android Auto",
+        "url": "https://tivinite.com/",
+        "image": "https://tivinite.com/assets/logo.png",
+        "screenshot": [
+          "https://tivinite.com/assets/slide-1-epg.jpg",
+          "https://tivinite.com/assets/slide-2-guide.jpg",
+          "https://tivinite.com/assets/slide-3-cards.jpg",
+          "https://tivinite.com/assets/slide-4-hud.jpg"
+        ],
+        "description": "TiviNite (com.tivinite.player) is a fast, private bring-your-own-playlist Media & IPTV Player featuring a 3-pane EPG with mini-player, fullscreen HUD, App Remote QR, and background casting. Media player only — no channels or playlists included.",
+        "identifier": "com.tivinite.player",
+        "featureList": [
+          "M3U / M3U8, Xtream Codes, Stalker Portal, and local SAF folders",
+          "3-pane EPG TV Guide with live mini-player preview",
+          "Catch-up playback and scheduled live recordings",
+          "Auto Frame Rate (AFR) and 1080i/576i deinterlacing",
+          "HDR10, HDMI audio passthrough, PCM 5.1 upmix, and Multi-View",
+          "App Remote QR local phone control and custom remote button mapping",
+          "Background playlist casting and Android Auto radio/podcast playback",
+          "33+ languages with RTL support and optional E2EE Google Drive Cloud Sync"
+        ],
+        "publisher": {
+          "@type": "Organization",
+          "name": "TiviNite",
+          "url": "https://tivinite.com/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Are channels or playlists included?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. TiviNite is a media player only. Bring your own legal playlists or local files."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does TiviNite see my data?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Playlists stay on your device; optional Cloud Sync is encrypted before upload to your Google Drive."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I delete Cloud Sync data?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Open Settings -> Services -> Cloud Sync -> Delete cloud sync account & data in the app, or visit https://tivinite.com/delete-account.html."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="styles.css?v=9" />
+  <script src="theme.js?v=9"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -33,12 +146,14 @@
         <a href="support.html">Support</a>
       </nav>
       <div class="nav-actions">
+        <button class="a11y-btn" type="button" data-text-toggle aria-label="Text size: normal. Click to change.">A</button>
+        <button class="a11y-btn" type="button" data-contrast-toggle aria-pressed="false" aria-label="Toggle high contrast mode">Contrast</button>
         <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to day (light) mode">
           <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
           <svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           <span class="theme-label">Day</span>
         </button>
-        <a class="btn btn-primary btn-sm" href="#setup">Setup</a>
+        <a class="btn btn-primary btn-sm hide-mobile" href="#setup">Setup</a>
       </div>
     </div>
   </header>
@@ -94,16 +209,16 @@
               <div class="hero-frame">
                 <div class="carousel-viewport" data-carousel-viewport>
                   <div class="carousel-slide active" data-carousel-slide="0">
-                    <img src="assets/slide-1-epg.jpg?v=6" alt="TiviNite 3-pane EPG with sidebar and live alpine fjord mini-player" />
+                    <img src="assets/slide-1-epg.jpg?v=9" alt="TiviNite 3-pane EPG with sidebar and live alpine fjord mini-player" />
                   </div>
                   <div class="carousel-slide" data-carousel-slide="1">
-                    <img src="assets/slide-2-guide.jpg?v=6" alt="TiviNite expanded TV guide with coral reef mini-player" loading="lazy" />
+                    <img src="assets/slide-2-guide.jpg?v=9" alt="TiviNite expanded TV guide with coral reef mini-player" loading="lazy" />
                   </div>
                   <div class="carousel-slide" data-carousel-slide="2">
-                    <img src="assets/slide-3-cards.jpg?v=6" alt="TiviNite fullscreen player with quick-switch history cards over aurora borealis" loading="lazy" />
+                    <img src="assets/slide-3-cards.jpg?v=9" alt="TiviNite fullscreen player with quick-switch history cards over aurora borealis" loading="lazy" />
                   </div>
                   <div class="carousel-slide" data-carousel-slide="3">
-                    <img src="assets/slide-4-hud.jpg?v=6" alt="TiviNite clean fullscreen HUD with weather, lock, and cast over golden coastal cliffs" loading="lazy" />
+                    <img src="assets/slide-4-hud.jpg?v=9" alt="TiviNite clean fullscreen HUD with weather, lock, and cast over golden coastal cliffs" loading="lazy" />
                   </div>
                   <div class="carousel-counter" data-carousel-counter aria-live="polite">1 / 4</div>
                 </div>
@@ -112,24 +227,22 @@
 
             <!-- Interactive Real Human Hand Holding NVIDIA Shield TV Remote -->
             <button class="remote-hand-widget" type="button" data-remote-trigger aria-label="Click NVIDIA Shield TV remote to switch screen" title="Click remote to switch screen">
-              <img class="remote-photo" src="assets/shield-remote-hand.png?v=7" alt="Human hand holding NVIDIA Shield TV remote" />
+              <img class="remote-photo" src="assets/shield-remote-hand.png?v=9" alt="Human hand holding NVIDIA Shield TV remote" />
               <svg class="remote-fx" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <defs>
                   <radialGradient id="dpadBloom" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.92"/>
-                    <stop offset="55%" stop-color="#3b82f6" stop-opacity="0.48"/>
-                    <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
+                    <stop offset="0%" stop-color="#5eead4" stop-opacity="0.92"/>
+                    <stop offset="55%" stop-color="#14b8a6" stop-opacity="0.48"/>
+                    <stop offset="100%" stop-color="#14b8a6" stop-opacity="0"/>
                   </radialGradient>
                 </defs>
-                <!-- Glowing IR / Wireless Signal Arcs Shooting Up-Left Toward TV -->
                 <g class="signal-arcs" stroke-linecap="round">
-                  <path class="arc arc-1" d="M22 18 C25 11, 31 8, 37 11" stroke="#22d3ee" stroke-width="1.6"/>
-                  <path class="arc arc-2" d="M17 14 C22 4, 32 1, 41 6" stroke="#60a5fa" stroke-width="1.4"/>
-                  <path class="arc arc-3" d="M12 10 C19 -3, 34 -6, 45 1" stroke="#38bdf8" stroke-width="1.2"/>
+                  <path class="arc arc-1" d="M22 18 C25 11, 31 8, 37 11" stroke="#5eead4" stroke-width="1.6"/>
+                  <path class="arc arc-2" d="M17 14 C22 4, 32 1, 41 6" stroke="#7dd3fc" stroke-width="1.4"/>
+                  <path class="arc arc-3" d="M12 10 C19 -3, 34 -6, 45 1" stroke="#99f6e4" stroke-width="1.2"/>
                 </g>
-                <!-- Pinpoint Click Ripple & Bloom Centered on Real Shield D-Pad -->
                 <circle class="click-ripple ripple-2" cx="39" cy="32.5" r="7.5" fill="url(#dpadBloom)"/>
-                <circle class="click-ripple ripple-1" cx="39" cy="32.5" r="5" fill="none" stroke="#22d3ee" stroke-width="1.5"/>
+                <circle class="click-ripple ripple-1" cx="39" cy="32.5" r="5" fill="none" stroke="#5eead4" stroke-width="1.5"/>
               </svg>
             </button>
           </div>
@@ -176,7 +289,7 @@
         <div class="spotlight-stack">
           <article class="spotlight reveal">
             <div class="spotlight-media">
-              <img src="assets/phone-remote-qr.jpg?v=6" alt="TiviNite App Remote QR pairing with phone" loading="lazy" />
+              <img src="assets/phone-remote-qr.jpg?v=9" alt="TiviNite App Remote QR pairing with phone" loading="lazy" />
             </div>
             <div class="spotlight-copy">
               <span class="eyebrow">01 &bull; Remote</span>
@@ -191,7 +304,7 @@
 
           <article class="spotlight reverse reveal">
             <div class="spotlight-media">
-              <img src="assets/casting-background.jpg?v=6" alt="TiviNite background playlist casting" loading="lazy" />
+              <img src="assets/casting-background.jpg?v=9" alt="TiviNite background playlist casting" loading="lazy" />
             </div>
             <div class="spotlight-copy">
               <span class="eyebrow">02 &bull; Casting</span>
@@ -236,8 +349,8 @@
           </article>
           <article class="card reveal">
             <div class="card-icon">&#127912;</div>
-            <h3>OLED Themes</h3>
-            <p>Dark, gray &amp; transparency.</p>
+            <h3>Nordic &amp; OLED</h3>
+            <p>Dark, day &amp; transparency.</p>
           </article>
           <article class="card reveal">
             <div class="card-icon">&#128274;</div>
@@ -349,6 +462,7 @@
           <a href="terms.html">Terms of Use</a>
           <a href="delete-account.html">Account Deletion</a>
           <a href="support.html">Support</a>
+          <a href="llms.txt">LLMs.txt</a>
           <a href="mailto:support@tivinite.com">support@tivinite.com</a>
         </div>
       </div>
@@ -357,25 +471,5 @@
       </div>
     </div>
   </footer>
-  <!-- Interactive 20-Design & Accessibility Studio Bar -->
-  <div class="studio-bar" role="region" aria-label="Design and accessibility controls" data-design-studio>
-    <span class="studio-label" data-design-label>01/20 &middot; Borderless Cinema</span>
-    <button class="studio-btn" type="button" data-design-prev aria-label="Previous design">&larr;</button>
-    <button class="studio-btn" type="button" data-design-next aria-label="Next design">&rarr;</button>
-    <button class="studio-btn" type="button" data-design-open aria-haspopup="dialog" aria-controls="design-drawer">All 20</button>
-    <button class="studio-btn" type="button" data-text-toggle aria-label="Text size: normal. Click to change.">A</button>
-    <button class="studio-btn" type="button" data-contrast-toggle aria-pressed="false" aria-label="Toggle high contrast mode">Contrast</button>
-  </div>
-
-  <!-- 20-Design Picker Modal Drawer (Mouse + Touch + TV Remote D-pad) -->
-  <div class="studio-backdrop" id="design-drawer" role="dialog" aria-modal="true" aria-labelledby="design-drawer-title" aria-hidden="true" data-design-backdrop>
-    <div class="studio-modal">
-      <div class="studio-modal-head">
-        <h2 id="design-drawer-title">Choose Your Design (20 Live Styles)</h2>
-        <button class="studio-btn" type="button" data-design-close aria-label="Close design picker">&times; Close</button>
-      </div>
-      <div class="studio-grid" data-design-grid></div>
-    </div>
-  </div>
 </body>
 </html>
